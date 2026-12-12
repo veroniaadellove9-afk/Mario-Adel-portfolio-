@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mario Adel | Real-Time Intelligence Analyst</title>
+<meta name="description" content="Portfolio of Mario Adel, Real-Time Intelligence Analyst: real-time monitoring, reporting and anomaly investigation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: dashboard of glass panels on a navy field. Hero with glowing portrait orb + floating stat cards, then paired panels (About|Expertise, Experience|Achievements, Education|Numbers), full-width Projects, Process and Contact. */
+:root{
+  --bg:#050d1f;
+  --bg-2:#081a3a;
+  --card:rgba(10,26,56,.62);
+  --card-solid:#0a1a38;
+  --tile:rgba(8,22,48,.7);
+  --line:rgba(56,189,248,.2);
+  --line-strong:rgba(34,211,238,.5);
+  --cyan:#22d3ee;
+  --teal:#2dd4bf;
+  --text:#e8f2ff;
+  --soft:#c3d5f0;
+  --muted:#8fa8cc;
+  --dim:#5f7ba3;
+  --btn-ink:#04121f;
+  --glow:0 0 36px rgba(34,211,238,.14);
+  --amber:#fbbf24;
+  --bad:#f87171;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{
+  font-family:var(--font-body);
+  color:var(--text);
+  line-height:1.55;
+  background:
+    radial-gradient(1100px 560px at 78% -4%, rgba(14,116,144,.38), transparent 62%),
+    radial-gradient(900px 520px at -5% 38%, rgba(30,64,175,.2), transparent 60%),
+    radial-gradient(800px 500px at 100% 75%, rgba(8,145,178,.14), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+[id]{scroll-margin-top:96px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.gutter{max-width:1180px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:8px}
+
+/* top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(5,13,31,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:600;font-size:1.02rem;letter-spacing:.01em}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid var(--line-strong);background:linear-gradient(145deg,rgba(34,211,238,.25),rgba(14,60,120,.3));color:var(--cyan);font-weight:700;font-size:.95rem;box-shadow:var(--glow)}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;order:3;width:100%;padding-bottom:2px}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{position:relative;padding:8px 12px;font-size:.86rem;color:var(--muted);white-space:nowrap;border-radius:8px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--cyan)}
+.nav-links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+@media (min-width:900px){.nav-links{order:0;width:auto}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border-radius:12px;font-weight:600;font-size:.92rem;border:1px solid var(--line-strong);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:var(--font-body)}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,#22d3ee,#06b6d4 60%,#0ea5c6);color:var(--btn-ink);border-color:transparent;box-shadow:0 8px 28px rgba(34,211,238,.32)}
+.btn-ghost{background:rgba(10,30,62,.6);color:var(--text)}
+.btn-ghost:hover{background:rgba(14,48,92,.7);box-shadow:var(--glow)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:.84rem;border-radius:10px}
+.icon-btn{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;border:1px solid var(--line);background:rgba(10,30,62,.6);color:var(--soft);transition:color .2s,border-color .2s,box-shadow .2s}
+.icon-btn:hover{color:var(--cyan);border-color:var(--line-strong);box-shadow:var(--glow)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:44px 28px}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(10,30,62,.55);color:var(--soft);font-size:.8rem;letter-spacing:.04em}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(45,212,191,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+.hero h1{margin-top:20px;font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3.5vw,2.75rem);line-height:1.12;letter-spacing:-.015em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px rgba(34,211,238,.35)}
+.hero .lead{margin-top:18px;max-width:46ch;color:var(--muted);font-size:1rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.social{display:flex;gap:10px;margin-top:22px}
+
+.stage{position:relative;min-height:500px}
+.portrait-wrap{position:absolute;left:4%;top:50%;transform:translateY(-50%);width:min(340px,66%);aspect-ratio:1}
+.orb{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(34,211,238,.5),rgba(14,90,160,.34) 52%,rgba(5,13,31,0) 72%);box-shadow:0 0 120px rgba(34,211,238,.22)}
+.orb::before,.orb::after{content:"";position:absolute;border-radius:50%}
+.orb::before{inset:5%;border:1px solid var(--line)}
+.orb::after{inset:-5%;border:1px dashed rgba(56,189,248,.16)}
+.portrait{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--line-strong);box-shadow:0 0 0 10px rgba(34,211,238,.07),0 0 64px rgba(34,211,238,.32);background:var(--card-solid)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,40,90,.1) 0%,rgba(5,13,31,0) 40%,rgba(5,13,31,.62) 100%)}
+.nameplate{position:absolute;left:50%;bottom:-6%;transform:translateX(-50%);z-index:2;padding:9px 16px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(7,20,44,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center;white-space:nowrap}
+.nameplate b{display:block;font-family:var(--font-display);font-size:.95rem}
+.nameplate span{font-size:.72rem;color:var(--cyan);letter-spacing:.04em}
+
+.floats{display:contents}
+.float{position:absolute;right:0;width:158px;padding:14px 16px;border-radius:16px;border:1px solid var(--line-strong);background:rgba(8,24,52,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glow)}
+.float .i{position:absolute;right:12px;top:12px;width:17px;height:17px;color:var(--cyan)}
+.float b{display:block;font-family:var(--font-display);font-size:1.75rem;line-height:1.1}
+.float span{display:block;margin-top:2px;font-size:.76rem;color:var(--muted);line-height:1.3}
+.f1{top:3%}.f2{top:30%}.f3{top:57%}
+
+/* tool badges around the portrait */
+.tool{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 8px;border-radius:12px;border:1px solid var(--line-strong);background:rgba(8,24,52,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--glow);font-size:.8rem;font-weight:600;color:var(--text);white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.tool .ti{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(34,211,238,.13);color:var(--cyan)}
+.tool .ti .i{width:16px;height:16px}
+.tool small{margin-left:2px;font-size:.72rem;font-weight:500;color:var(--cyan)}
+.t1{top:8%;left:-10%}
+.t2{top:54%;left:-13%}
+.t3{top:-3%;right:3%}
+.t4{bottom:6%;right:-12%}
+@keyframes bob{50%{transform:translateY(-6px)}}
+body{overflow-x:clip}
+.fact span{overflow-wrap:anywhere}
+.copy-btn{flex:none;margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.copy-btn:hover{color:var(--cyan);border-color:var(--line-strong)}
+.crow .copy-btn .i{width:16px;height:16px;padding:0;border:0;border-radius:0;background:none;color:inherit}
+
+/* panels */
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:20px}
+.panel,.case,.explorer{min-width:0}
+.case{grid-template-columns:minmax(0,1fr)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}
+.panel{display:flex;flex-direction:column;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),var(--glow)}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ptitle{display:flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+.ptitle .i{width:30px;height:30px;padding:6px;border-radius:9px;border:1px solid var(--line);background:rgba(34,211,238,.08);color:var(--cyan)}
+.hint{font-size:.78rem;color:var(--cyan)}
+
+/* about */
+.about-copy{display:grid;gap:12px;color:var(--soft);font-size:.93rem}
+.about-copy p:first-child{color:var(--text);font-weight:600;font-family:var(--font-display);font-size:1.02rem;line-height:1.4}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.fact{display:flex;align-items:center;gap:11px;min-width:0}
+.fact .i{width:34px;height:34px;padding:8px;border-radius:50%;border:1px solid var(--line);color:var(--cyan);background:rgba(34,211,238,.06)}
+.fact small{display:block;font-size:.7rem;color:var(--dim)}
+.fact span{display:block;font-size:.82rem;color:var(--soft);line-height:1.3}
+.ph{color:var(--dim)!important;font-style:italic}
+
+/* expertise */
+.chips{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(48px,1fr);gap:10px}
+.chip{display:flex;align-items:center;gap:11px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--tile);font-size:.86rem;color:var(--soft);line-height:1.3;transition:border-color .2s,box-shadow .2s}
+.chip:hover{border-color:var(--line-strong);box-shadow:var(--glow)}
+.chip::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+
+/* projects */
+.case{display:grid;gap:22px}
+.case-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 24px}
+.eyebrow{display:inline-flex;align-items:center;padding:4px 12px;border-radius:999px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line-strong);background:rgba(34,211,238,.07)}
+.case h3{margin-top:10px;font-family:var(--font-display);font-weight:700;font-size:clamp(1.45rem,2.6vw,1.95rem);line-height:1.15;letter-spacing:-.01em}
+.case .sub{margin-top:4px;color:var(--muted);font-size:.92rem}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:5px 12px;border-radius:8px;border:1px solid var(--line);background:var(--tile);font-size:.76rem;color:var(--soft)}
+.verdict{padding:16px 18px;border-radius:14px;border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(10,30,62,.45));font-family:var(--font-display);font-weight:600;font-size:1.08rem;line-height:1.35;text-wrap:balance}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{display:flex;flex-direction:column;justify-content:center;padding:16px 14px;border-radius:14px;border:1px solid var(--line);background:var(--tile)}
+.kpi b{font-family:var(--font-display);font-weight:600;font-size:clamp(1.3rem,2.3vw,1.7rem);line-height:1.1;color:var(--cyan);text-shadow:0 0 22px rgba(34,211,238,.28);font-variant-numeric:tabular-nums}
+.kpi span{margin-top:6px;font-size:.78rem;color:var(--muted);line-height:1.35}
+.sub-h{margin:0 0 10px;font-family:var(--font-display);font-size:.76rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.finds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.find{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--tile)}
+.find b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.5rem;line-height:1.1;color:var(--cyan);font-variant-numeric:tabular-nums}
+.find p{margin-top:8px;font-size:.84rem;color:var(--soft);line-height:1.5}
+
+.explorer{border-radius:16px;border:1px solid var(--line);background:var(--tile);overflow:hidden}
+.tabs{display:flex;gap:6px;padding:10px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tab{flex:none;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);font:500 .84rem var(--font-body);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--cyan);border-color:var(--line-strong);background:rgba(34,211,238,.08)}
+.ex-body{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;padding:16px}
+.chart-col{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px;font-size:.78rem;color:var(--soft)}
+.sw{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.sw.a{background:var(--cyan)}
+.sw.b{background:var(--amber)}
+.sw.band{height:10px;background:rgba(248,113,113,.35)}
+.chart{position:relative;width:100%;min-height:220px;touch-action:pan-y;cursor:crosshair}
+.chart svg{display:block;overflow:visible}
+.chart .gl{stroke:var(--line)}
+.chart .ax{fill:var(--dim);font:11px var(--font-body)}
+.chart .ln{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln.a{stroke:var(--cyan)}
+.chart .ln.b{stroke:var(--amber)}
+.chart .ln.dash{stroke-dasharray:5 4}
+.chart .bar{fill:var(--cyan);opacity:.85}
+.chart .band{fill:var(--bad);opacity:.16}
+.chart .cur{stroke:var(--soft);stroke-opacity:.55;stroke-dasharray:3 3}
+.chart .dot{stroke:var(--card-solid);stroke-width:2}
+.chart .dot.a{fill:var(--cyan)}
+.chart .dot.b{fill:var(--amber)}
+.tip{position:absolute;top:6px;z-index:2;min-width:140px;padding:8px 10px;border-radius:10px;border:1px solid var(--line-strong);background:var(--card-solid);font-size:.76rem;color:var(--soft);line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none}
+.tip strong{display:block;color:var(--text);font-variant-numeric:tabular-nums}
+.tip b{color:var(--text);font-variant-numeric:tabular-nums}
+.side{display:grid;gap:10px;align-content:start}
+.stat{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(8,22,48,.6)}
+.stat b{display:block;font-family:var(--font-display);font-weight:600;font-size:1.3rem;line-height:1.15;color:var(--cyan);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:3px;font-size:.76rem;line-height:1.35;color:var(--muted)}
+.note{grid-column:1 / -1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(34,211,238,.06);font-size:.86rem;color:var(--soft)}
+
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.box{min-width:0;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--tile)}
+.bars{display:grid;gap:14px}
+.bar-row .lab{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--soft)}
+.bar-row .lab b{font-family:var(--font-display);font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.track{height:12px;margin-top:6px;border-radius:99px;background:rgba(56,189,248,.1);overflow:hidden}
+.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#0891b2,#22d3ee)}
+.fill.dim{background:linear-gradient(90deg,#334e7a,#6a86b0)}
+.bar-row small{display:block;margin-top:4px;font-size:.74rem;color:var(--dim)}
+.method{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.method li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;font-size:.8rem;line-height:1.45;color:var(--soft)}
+.method strong{font-family:var(--font-display);font-weight:600;font-size:.84rem;color:var(--cyan)}
+.recs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.rec{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--tile)}
+.rec h4{margin:0 0 6px;font-family:var(--font-display);font-weight:600;font-size:.95rem;color:var(--cyan)}
+.rec p{font-size:.8rem;line-height:1.45;color:var(--soft)}
+.soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.slot{display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;border:1px dashed var(--line);font-size:.84rem;color:var(--dim)}
+.slot .i{color:var(--dim)}
+
+/* process (card row) */
+.pcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;gap:12px;padding:20px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(4,12,28,.78);transition:border-color .2s,box-shadow .2s,transform .2s}
+.pcard:hover{border-color:var(--line-strong);box-shadow:var(--glow);transform:translateY(-2px)}
+.pico{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line-strong);background:rgba(34,211,238,.06);color:var(--cyan)}
+.pcard h3{font-family:var(--font-display);font-weight:600;font-size:.98rem}
+.pcard p{margin-top:6px;font-size:.82rem;line-height:1.5;color:var(--muted)}
+
+/* experience */
+.timeline{position:relative;display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--cyan),rgba(34,211,238,.1))}
+.job{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0 10px 30px}
+.job::before{content:"";position:absolute;left:0;top:15px;width:15px;height:15px;border-radius:50%;border:2px solid var(--dim);background:var(--card-solid)}
+.job.now::before{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.job h3{font-family:var(--font-display);font-weight:600;font-size:.95rem;line-height:1.3}
+.job .co{font-size:.8rem;color:var(--muted);margin-top:2px}
+.job .desc{font-size:.8rem;color:var(--soft);margin-top:4px}
+.yrs{flex:none;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--tile);font-size:.74rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.job.now .yrs{color:var(--cyan);border-color:var(--line-strong)}
+
+/* achievements */
+.wins{display:grid;gap:12px;margin:0;padding:0;list-style:none;flex:1;grid-auto-rows:1fr}
+.win{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--tile);font-size:.88rem;color:var(--soft);line-height:1.45}
+.win .i{width:38px;height:38px;padding:9px;border-radius:11px;color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid var(--line)}
+
+/* education */
+.degree{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(10,30,62,.5));margin-bottom:12px}
+.degree .i{width:44px;height:44px;padding:10px;border-radius:12px;color:var(--cyan);background:rgba(5,13,31,.6);border:1px solid var(--line)}
+.degree h3{font-family:var(--font-display);font-size:.98rem;font-weight:600;line-height:1.3}
+.degree p{font-size:.8rem;color:var(--muted);margin-top:2px}
+.certs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.cert{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--tile);font-size:.86rem;color:var(--soft)}
+.cert .i{width:18px;height:18px;color:var(--cyan)}
+
+/* numbers */
+.numbers{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:center;padding:20px 18px;border-radius:16px;border:1px solid var(--line);background:var(--tile);box-shadow:inset 0 0 40px rgba(34,211,238,.04)}
+.tile::after{content:"";position:absolute;right:14px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.tile b{font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1.05;color:var(--cyan);text-shadow:0 0 24px rgba(34,211,238,.3);font-variant-numeric:tabular-nums}
+.tile span{margin-top:6px;font-size:.82rem;color:var(--muted);line-height:1.35}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:26px;align-items:center}
+.contact h2{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-size:1.5rem;font-weight:600}
+.contact h2 .i{width:30px;height:30px;color:var(--cyan)}
+.contact .cta-row{margin-top:18px}
+.rows{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.crow{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--tile);min-width:0;transition:border-color .2s,box-shadow .2s}
+a.crow:hover{border-color:var(--line-strong);box-shadow:var(--glow)}
+.crow .i{width:40px;height:40px;padding:10px;border-radius:50%;color:var(--cyan);border:1px solid var(--line);background:rgba(34,211,238,.06)}
+.crow div{min-width:0}
+.crow small{display:block;font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.crow span{display:block;font-size:.84rem;color:var(--soft);overflow-wrap:anywhere}
+
+footer{padding-block:18px 36px;color:var(--dim);font-size:.8rem}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-top:18px;border-top:1px solid var(--line)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.foot a:hover{color:var(--cyan)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;max-width:calc(100% - 32px);padding:12px 18px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card-solid);color:var(--text);font-size:.86rem;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+
+/* responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .stage{min-height:0;display:flex;flex-direction:column;align-items:center;gap:30px;padding-top:20px}
+  .portrait-wrap{position:relative;left:auto;top:auto;transform:none;width:min(300px,76%);margin-bottom:10px}
+  .floats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+  .float{position:static;width:auto;padding:12px}
+  .float b{font-size:1.45rem}
+  .float .i{display:none}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .rows{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .panel{padding:18px}
+  .chips{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .float span{font-size:.7rem}
+  .hero{padding-top:28px}
+  .btn{flex:1 1 150px}
+}
+
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .kpi{grid-column:span 2}
+  .kpi:nth-child(n+4){grid-column:span 3}
+  .recs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .rec{grid-column:span 2}
+  .rec:nth-child(n+4){grid-column:span 3}
+}
+@media (max-width:980px){
+  .orb{inset:-12%}
+  .pcards{grid-template-columns:minmax(0,1fr)}
+  .pcard{flex-direction:row;align-items:center}
+}
+@media (max-width:900px){
+  .finds,.two{grid-template-columns:minmax(0,1fr)}
+  .ex-body{grid-template-columns:minmax(0,1fr)}
+  .side{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+}
+@media (max-width:560px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi,.kpi:nth-child(n+4){grid-column:auto}
+  .kpi:last-child{grid-column:1 / -1}
+  .recs{grid-template-columns:minmax(0,1fr)}
+  .rec,.rec:nth-child(n+4){grid-column:auto}
+  .soon{grid-template-columns:minmax(0,1fr)}
+  .method li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tool{font-size:.74rem;padding:6px 11px 6px 6px}
+}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3v6.5"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13a2.5 2.5 0 0 1 5 0v4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16l4-5 3 3 5-7"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 3.5 2.5 3.5 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><path d="M5 20v-9M12 20V4M19 20v-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="gutter topbar-in">
+    <a class="brand" href="#home" aria-label="Mario Adel, home">
+      <span class="mark">MA</span>
+      <span>Mario Adel</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- Replace href="#" with the real CV link -->
+    <a class="btn btn-ghost btn-sm" href="#" data-cv><svg class="i"><use href="#i-download"/></svg>Download CV</a>
+  </div>
+</header>
+
+<main class="gutter">
+  <section class="hero" id="home">
+    <div>
+      <span class="pill"><span class="dot-live"></span>Real-Time Intelligence Analyst</span>
+      <h1>By the time a problem shows up in a report, I'm already looking for <em>what caused it.</em></h1>
+      <p class="lead">Real-time monitoring, reporting and anomaly investigation that turn raw data into timely business decisions.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">View My Work <svg class="i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#" data-cv><svg class="i"><use href="#i-download"/></svg>Download CV</a>
+      </div>
+      <div class="social">
+        <a class="icon-btn" href="https://www.linkedin.com/in/mario-adel-aziz/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i"><use href="#i-linkedin"/></svg></a>
+        <a class="icon-btn" href="mailto:marioadel960@gmail.com" aria-label="Email"><svg class="i"><use href="#i-mail"/></svg></a>
+        <a class="icon-btn" href="tel:+201224877897" aria-label="Phone"><svg class="i"><use href="#i-phone"/></svg></a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="portrait-wrap">
+        <div class="orb"></div>
+        <div class="portrait"><img src="assets/mario-adel.jpg" alt="Portrait of Mario Adel" width="800" height="800"></div>
+        <div class="nameplate"><b>Mario Adel</b><span>Real-Time Intelligence Analyst</span></div>
+        <div class="tool t3" style="animation-delay:-2s"><span class="ti"><svg class="i"><use href="#i-bar"/></svg></span>Power BI</div>
+        <div class="tool t1" style="animation-delay:-1s"><span class="ti"><svg class="i"><use href="#i-table"/></svg></span>Advanced Excel</div>
+        <div class="tool t2" style="animation-delay:-3.5s"><span class="ti"><svg class="i"><use href="#i-db"/></svg></span>SQL<small>Beginner</small></div>
+        <div class="tool t4" style="animation-delay:-4.5s"><span class="ti"><svg class="i"><use href="#i-code"/></svg></span>Python</div>
+      </div>
+      <div class="floats">
+        <div class="float f1"><svg class="i"><use href="#i-clock"/></svg><b>4+</b><span>Years in RTM</span></div>
+        <div class="float f2"><svg class="i"><use href="#i-users"/></svg><b>1,000+</b><span>Agents Monitored</span></div>
+        <div class="float f3"><svg class="i"><use href="#i-layers"/></svg><b>13</b><span>Teams</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack">
+    <div class="duo">
+      <section class="panel" id="about">
+        <div class="phead"><h2 class="ptitle"><svg class="i"><use href="#i-user"/></svg>About Me</h2></div>
+        <div class="about-copy">
+          <p>By the time a problem shows up in a report, I’m already looking for what caused it.</p>
+          <p>I specialize in real-time data analysis, reporting, and anomaly investigation, with 4 years of RTM experience at Xceed.</p>
+          <p>From validating data and detecting abnormal patterns to tracing root causes and measuring business impact, I turn raw data into reliable insights that drive timely, informed decisions.</p>
+          <p>I don't just flag what's wrong. I find out why, how much it matters, and what needs to happen next.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><svg class="i"><use href="#i-user"/></svg><div><small>Name</small><span>Mario Adel</span></div></div>
+          <div class="fact"><svg class="i"><use href="#i-pulse"/></svg><div><small>Role</small><span>Real-Time Intelligence Analyst</span></div></div>
+          <div class="fact"><svg class="i"><use href="#i-briefcase"/></svg><div><small>Company</small><span>Xceed</span></div></div>
+          <div class="fact"><svg class="i"><use href="#i-mail"/></svg><div><small>Email</small><span>marioadel960@gmail.com</span></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="expertise">
+        <div class="phead"><h2 class="ptitle"><svg class="i"><use href="#i-grid"/></svg>My Expertise</h2></div>
+        <div class="chips">
+          <div class="chip">Real-Time Monitoring</div>
+          <div class="chip">Workforce Management (WFM)</div>
+          <div class="chip">Reporting &amp; KPI Dashboards</div>
+          <div class="chip">Root-Cause Analysis</div>
+          <div class="chip">Data Validation &amp; Reconciliation</div>
+          <div class="chip">SLA &amp; AHT Analysis</div>
+          <div class="chip">Occupancy &amp; Adherence</div>
+          <div class="chip">Intraday Performance Analysis</div>
+          <div class="chip">Staffing &amp; Scheduling</div>
+          <div class="chip">Advanced Excel</div>
+          <div class="chip">SQL</div>
+          <div class="chip">Power BI</div>
+          <div class="chip">Power Query</div>
+          <div class="chip">Forecasting &amp; Performance Tracking</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel" id="projects">
+      <div class="phead">
+        <h2 class="ptitle"><svg class="i"><use href="#i-folder"/></svg>Selected Projects</h2>
+        <span class="hint">Featured case study</span>
+      </div>
+
+      <article class="case">
+        <div class="case-head">
+          <div>
+            <span class="eyebrow">Featured project</span>
+            <h3>Workforce Analytics</h3>
+            <p class="sub">Forecast vs actual, staffing, capacity and day sizing</p>
+          </div>
+          <div class="tagrow">
+            <span class="tag">Intraday analysis</span>
+            <span class="tag">15-minute intervals</span>
+            <span class="tag">Erlang C</span>
+            <span class="tag">SLA 80/30</span>
+          </div>
+        </div>
+
+        <p class="verdict">The day was balanced in total but mis-shaped in time.</p>
+
+        <div class="kpis">
+          <div class="kpi"><b>82.6%</b><span>SLA for the day vs 80% target</span></div>
+          <div class="kpi"><b>98%</b><span>Accessibility</span></div>
+          <div class="kpi"><b>71% / 90%</b><span>Actual vs forecast occupancy</span></div>
+          <div class="kpi"><b>99% / 80%</b><span>Calls accuracy: day total / by interval</span></div>
+          <div class="kpi"><b>192s / 172s</b><span>Actual vs forecast AHT</span></div>
+        </div>
+
+        <div>
+          <h4 class="sub-h">Key findings</h4>
+          <div class="finds">
+            <div class="find"><b>19 of 96</b><p>Intervals miss the SLA and carry 4,385 calls (24% of the day). The worst are 19:45-22:00 and 00:30.</p></div>
+            <div class="find"><b>46-48%</b><p>Forecast accuracy for 00:00-12:00, although daily volume was forecast within 1%. The intraday shape is off.</p></div>
+            <div class="find"><b>51 / 42</b><p>Intervals where actual staff is below / above need. The roster is not aligned to the curve.</p></div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="sub-h">Explore the day, interval by interval</h4>
+          <div class="explorer">
+            <div class="tabs" id="tabs" role="tablist" aria-label="Metric"></div>
+            <div class="ex-body">
+              <div class="chart-col">
+                <div class="legend" id="legend"></div>
+                <div class="chart" id="chart"></div>
+              </div>
+              <div class="side" id="side"></div>
+              <p class="note" id="note"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="box">
+            <h4 class="sub-h">Day sizing (agents)</h4>
+            <div class="bars">
+              <div class="bar-row"><div class="lab"><span>On the roster today</span><b>117</b></div><div class="track"><div class="fill dim" style="width:53.2%"></div></div></div>
+              <div class="bar-row"><div class="lab"><span>Needed</span><b>129</b></div><div class="track"><div class="fill" style="width:58.6%"></div></div><small>Required for the day at the SLA target</small></div>
+              <div class="bar-row"><div class="lab"><span>With shrinkage</span><b>157</b></div><div class="track"><div class="fill" style="width:71.4%"></div></div><small>About 18% shrinkage added</small></div>
+              <div class="bar-row"><div class="lab"><span>With days off</span><b>220</b></div><div class="track"><div class="fill" style="width:100%"></div></div><small>x 1.4 for 7-day coverage, 5 working days</small></div>
+            </div>
+          </div>
+          <div class="box">
+            <h4 class="sub-h">Data and method</h4>
+            <ul class="method">
+              <li><strong>Data</strong><span>CMS (4 splits) and Forecast sheets, summarised in a pivot by 15-minute interval across all LOBs. 18,581 calls offered, 18,771 forecast.</span></li>
+              <li><strong>Targets</strong><span>SLA 80/30 (80% of calls answered within 30 seconds). Needed staff and forecast SLA come from Erlang C.</span></li>
+              <li><strong>Metrics</strong><span>AHT = handle time / calls. WL = calls x AHT. Occupancy = workload / staffed time. Accessibility = answered / offered.</span></li>
+              <li><strong>Accuracy</strong><span>Accuracy = 1 - |Forecast - Actual| / Actual, per interval and for the day.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="sub-h">Recommendations</h4>
+          <div class="recs">
+            <div class="rec"><h4>Forecast</h4><p>Rebuild the intraday profile for 00:00-12:00, where accuracy is below 50%.</p></div>
+            <div class="rec"><h4>Roster</h4><p>Move shifts from 00:00-09:00 (36% occupancy) to 19:45-22:30 and 11:00.</p></div>
+            <div class="rec"><h4>AHT</h4><p>Plan AHT by hour: overnight is over-forecast, daytime is under-forecast.</p></div>
+            <div class="rec"><h4>Real-time</h4><p>Trigger actions when SLA falls below 80%: overtime, cross-skill, off-phone work.</p></div>
+            <div class="rec"><h4>Sizing</h4><p>Plan 220 agents per the day sizing, then re-check shrinkage monthly.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Placeholders for future projects -->
+      <div class="soon">
+        <div class="slot"><svg class="i"><use href="#i-folder"/></svg>Next project, coming soon</div>
+        <div class="slot"><svg class="i"><use href="#i-folder"/></svg>Next project, coming soon</div>
+      </div>
+    </section>
+
+    <section class="panel" id="process">
+      <div class="phead"><h2 class="ptitle"><svg class="i"><use href="#i-flow"/></svg>My Work Process</h2></div>
+      <div class="pcards">
+        <div class="pcard"><span class="pico"><svg class="i"><use href="#i-shield"/></svg></span><div><h3>Validate</h3><p>Check data accuracy and reconcile sources.</p></div></div>
+        <div class="pcard"><span class="pico"><svg class="i"><use href="#i-search"/></svg></span><div><h3>Investigate</h3><p>Detect abnormal patterns and trace the root cause.</p></div></div>
+        <div class="pcard"><span class="pico"><svg class="i"><use href="#i-chart"/></svg></span><div><h3>Analyze</h3><p>Break down what drove the anomaly.</p></div></div>
+        <div class="pcard"><span class="pico"><svg class="i"><use href="#i-target"/></svg></span><div><h3>Measure Impact</h3><p>Quantify how much it matters to the business.</p></div></div>
+        <div class="pcard"><span class="pico"><svg class="i"><use href="#i-send"/></svg></span><div><h3>Recommend</h3><p>Define what needs to happen next.</p></div></div>
+      </div>
+    </section>
+
+    <div class="duo" id="experience">
+      <section class="panel">
+        <div class="phead"><h2 class="ptitle"><svg class="i"><use href="#i-briefcase"/></svg>Experience</h2></div>
+        <ol class="timeline">
+          <li class="job now">
+            <div><h3>Workforce Analyst / Real-Time Analyst</h3><div class="co">Xceed</div><div class="desc">Real-time monitoring, reporting and anomaly investigation.</div></div>
+            <span class="yrs">2023–Present</span>
+          </li>
+          <li class="job">
+            <div><h3>Data Analyst</h3></div>
+            <span class="yrs">2023</span>
+          </li>
+          <li class="job">
+            <div><h3>WhatsApp Support – Special Customers</h3><div class="co">Xceed</div></div>
+            <span class="yrs">2022</span>
+          </li>
+          <li class="job">
+            <div><h3>Gold Account – Technical Support</h3><div class="co">Xceed</div></div>
+            <span class="yrs">2021–2022</span>
+          </li>
+          <li class="job">
+            <div><h3>Technical Support</h3><div class="co">Xceed</div></div>
+            <span class="yrs">2018–2021</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel" id="achievements">
+        <div class="phead"><h2 class="ptitle"><svg class="i"><use href="#i-trophy"/></svg>Achievements</h2></div>
+        <ul class="wins">
+          <li class="win"><svg class="i"><use href="#i-bolt"/></svg>Automated daily/weekly reporting processes using Advanced Excel and SQL.</li>
+          <li class="win"><svg class="i"><use href="#i-percent"/></svg>Reduced manual reporting effort by 30%.</li>
+          <li class="win"><svg class="i"><use href="#i-shield"/></svg>Improved reporting accuracy through data validation and reconciliation.</li>
+          <li class="win"><svg class="i"><use href="#i-chart"/></svg>Built dashboards supporting real-time decision-making and SLA monitoring.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="duo">
+      <section class="panel" id="education">
+        <div class="phead"><h2 class="ptitle"><svg class="i"><use href="#i-cap"/></svg>Education &amp; Certifications</h2></div>
+        <div class="degree">
+          <svg class="i"><use href="#i-cap"/></svg>
+          <div><h3>Bachelor's Degree in Quality Control</h3><p>Workers' University, Alexandria</p></div>
+        </div>
+        <ul class="certs">
+          <li class="cert"><svg class="i"><use href="#i-award"/></svg>Quality Management &amp; Audit</li>
+          <li class="cert"><svg class="i"><use href="#i-award"/></svg>Data Analysis &amp; Technical Training</li>
+          <li class="cert"><svg class="i"><use href="#i-award"/></svg>Advanced Excel for Data Analysis</li>
+          <li class="cert"><svg class="i"><use href="#i-award"/></svg>SQL for Data Science &amp; Analytics</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="numbers">
+        <div class="phead"><h2 class="ptitle"><svg class="i"><use href="#i-chart"/></svg>By The Numbers</h2></div>
+        <div class="numbers">
+          <div class="tile"><b>4+</b><span>Years in RTM</span></div>
+          <div class="tile"><b>1,000+</b><span>Agents Monitored</span></div>
+          <div class="tile"><b>13</b><span>Teams</span></div>
+          <div class="tile"><b>30%</b><span>Less Manual Reporting Effort</span></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel contact" id="contact">
+      <div>
+        <h2><svg class="i"><use href="#i-send"/></svg>Let's Talk</h2>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+201224877897"><svg class="i"><use href="#i-phone"/></svg>Call +20 12 24877897</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/mario-adel-aziz/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:marioadel960@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Email</a>
+        </div>
+      </div>
+      <div class="rows">
+        <div class="crow"><svg class="i"><use href="#i-phone"/></svg><div><small>Phone</small><span>+20 12 24877897</span></div><button class="copy-btn" type="button" data-copy="+20 12 24877897" data-msg="Number copied" aria-label="Copy phone number"><svg class="i"><use href="#i-copy"/></svg></button></div>
+        <div class="crow"><svg class="i"><use href="#i-mail"/></svg><div><small>Email</small><span>marioadel960@gmail.com</span></div><button class="copy-btn" type="button" data-copy="marioadel960@gmail.com" data-msg="Email copied" aria-label="Copy email address"><svg class="i"><use href="#i-copy"/></svg></button></div>
+        <a class="crow" href="https://www.linkedin.com/in/mario-adel-aziz/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin"/></svg><div><small>LinkedIn</small><span>linkedin.com/in/mario-adel-aziz</span></div></a>
+        <a class="crow" href="#" data-cv><svg class="i"><use href="#i-download"/></svg><div><small>CV</small><span>Download CV</span></div></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="gutter">
+  <div class="foot">
+    <span>© 2026 Mario Adel</span>
+    <nav aria-label="Footer">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden>The CV link hasn't been added yet.</div>
+
+<script>
+(function(){
+var D={"sla_a":[93.8,55.6,6,36.4,89.6,76.5,96.2,98.3,100,98,100,100,100,94.1,100,100,90.5,95.2,38.1,64.7,72.7,94.1,100,85.7,100,95.2,100,91.7,78.6,100,96.3,92.1,100,100,98.2,96.2,97.3,96.9,95.5,98.4,93,94.7,85.6,83.6,96.5,97.5,98.4,99.3,99.6,96.2,92.9,74.2,83.1,91.3,94.3,98,95.4,99.6,91.1,95.8,95.1,97.8,96.3,98.6,92.5,97.3,97.8,98.1,92.5,89.6,96.3,98.7,93.8,91.4,94.1,96.2,96.4,82.3,82.7,56.1,13.9,58,82.5,80.3,35.6,10.3,30.9,77.4,81.9,74,73.7,97.3,94.5,88.5,83.3,63.6],"sla_t":[80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80],"staff_a":[40,41,38,36,35,33,32,33,25,33,31,27,16,14,13,13,10,9,8,7,8,8,9,8,7,7,7,7,10,9,10,10,12,16,19,20,22,25,26,28,35,35,37,36,34,39,41,44,46,43,44,48,50,49,50,51,48,51,52,48,54,59,53,57,54,58,60,57,57,57,59,57,59,54,57,59,55,51,53,55,49,61,58,58,56,55,58,61,59,52,55,59,53,48,44,46],"staff_n":[24,23,20,18,17,15,13,12,11,9,9,8,7,6,6,5,5,4,4,4,4,4,3,5,6,6,6,7,8,8,10,11,13,15,17,22,27,32,38,43,47,51,55,57,60,63,66,68,66,66,65,67,68,66,63,60,59,57,56,54,54,53,50,51,53,56,57,59,59,61,62,62,64,66,66,65,64,65,69,74,77,79,78,77,78,81,81,78,73,68,63,57,51,45,40,38],"cap_a":[136,109,107,112,118,111,114,90,92,106,98,94,48,40,46,57,31,37,26,17,32,36,46,13,31,43,34,34,41,42,39,57,52,72,79,80,96,100,94,121,152,167,160,159,173,190,195,234,237,217,228,210,243,226,227,239,231,259,231,233,287,300,250,259,248,276,292,276,276,260,335,288,300,277,293,289,292,265,255,293,252,330,265,300,262,274,303,265,287,238,246,284,256,240,219,192],"cap_f":[75,72,63,54,50,45,38,35,32,28,26,24,20,18,18,16,16,13,14,13,13,12,10,17,22,25,29,34,40,41,51,56,65,75,85,113,144,177,216,251,274,299,323,332,346,361,372,380,366,363,356,366,367,353,334,318,311,296,290,278,273,267,255,260,274,296,303,316,321,330,336,339,348,356,359,350,343,352,377,404,422,429,421,414,416,429,426,403,371,341,310,275,243,210,184,173],"occ_a":[59.6,98.2,100,75.8,71.1,60.6,39.5,36.6,33,18.8,16.1,13,19.9,17,14,14.4,33.4,34.7,79.2,62.8,18.6,25.5,8.8,15.1,21.2,18.6,21.2,30.8,30,33.6,28.3,27.5,23.3,21.3,35.1,32.4,41.4,51.8,54,71.2,56.5,77.4,81,85.4,81.2,61.9,82.6,71.6,58.1,56.4,79.6,94.4,81.4,79.5,81.4,72,69.4,75.5,78.6,83.5,79.9,65.1,67.6,66.8,67.6,71.1,77.3,78.5,89.4,88.7,68.1,75,72.5,88.5,80.9,85.8,79.8,91.2,97.1,99.7,100,96.3,95.2,91.4,99.7,100,97.4,94.5,93.4,95.7,97.4,80.6,89.6,88.6,88.9,97.8],"occ_f":[83.4,81.1,80.3,79.4,75,73.3,76.1,71.9,68.7,68,63.1,60.2,59.2,58.5,51.7,57.1,51.1,53.7,45.8,44.8,42.8,40.3,48.5,53.2,56.6,65.4,60.9,61.7,61.9,68.4,66.1,72.9,72.7,76.1,81.5,80.5,83.7,88,88.2,88.8,91.4,92,91.2,92.4,91.3,92.1,92.5,92.3,92.2,91.6,93,92.5,91.6,91.9,92.5,91.4,90.8,90.9,90.8,91.5,91.2,89.5,91.2,91.1,90.7,90.9,91.9,91.7,91.6,91.7,91.9,92.1,91.9,91.5,92.1,91.8,92,92.8,92.6,93.1,93.1,93.5,93.5,93.4,93.4,93.6,93,93.3,93.4,93,91.8,91,89.2,88.3,88.8,87.4],"flow":[1,0,1,2,0,1,0,1,0,0,0,0,0,1,0,0,2,0,0,0,0,0,0,0,0,1,0,0,0,0,0,2,0,0,0,1,2,0,0,0,0,2,2,3,0,2,2,0,0,0,0,3,1,1,3,1,6,1,3,3,3,5,3,1,3,4,3,2,7,4,3,1,0,1,1,1,2,1,1,3,5,2,2,2,3,4,2,3,9,2,0,0,5,2,3,2],"sla_f":[80.1,84,82.5,82,87.1,87.2,80.2,84.9,86.9,84.1,89.1,89.6,88.1,86,91.5,83.9,89.1,82.6,89.4,90.1,91.2,92.7,81.2,87.7,88.5,80.1,86,88,90.4,84,90.6,85.1,88.6,86.9,80.7,88.1,86.8,80.5,84.4,87,80.3,80.2,85.3,81.6,86.1,84.3,82.2,84.6,84.7,85.4,80.8,83,85.7,85.1,80.5,83.9,86,84.9,84.6,80.5,81.6,86.4,81.1,81.6,83.6,85.3,81.8,82.7,82.3,84.8,83.9,83.9,85.3,85.5,85.1,84.8,83.4,80.9,82.8,82.5,83.7,81,81.4,80.9,81.1,82.2,85.3,82.2,80.2,80.5,82,83.9,86.4,85.5,81.4,84.8],"aht_f":[287,288,288,298,307,302,306,307,308,294,310,305,310,305,308,289,290,275,265,270,283,294,278,268,248,218,184,187,181,176,176,178,180,181,180,175,169,163,159,154,154,153,153,154,156,157,160,161,162,164,164,165,167,168,170,170,171,173,174,175,178,179,176,176,174,170,169,168,166,166,166,164,165,167,165,167,168,166,165,165,164,166,167,168,169,170,171,174,177,179,183,186,189,193,196,197],"aht_a":[262,335,315,288,268,267,250,326,238,282,286,254,298,306,247,204,292,227,257,376,236,207,180,577,191,136,174,171,206,195,239,157,203,202,219,223,204,225,245,209,209,189,205,202,178,186,190,169,173,176,174,205,184,194,199,192,188,178,201,185,169,176,191,196,196,190,184,185,185,195,159,176,175,175,175,184,168,171,188,169,174,165,196,173,193,181,171,206,183,197,200,185,185,180,180,216],"calls_f":[63,58,50,43,37,33,29,25,22,19,16,14,12,10,9,9,8,7,6,6,5,5,5,9,12,16,18,21,25,28,34,41,47,57,69,91,121,156,190,223,251,276,294,307,316,332,344,351,338,333,331,338,337,325,309,291,282,269,263,254,249,239,233,237,249,269,279,290,294,302,309,312,320,326,331,322,316,327,349,376,393,401,393,386,389,401,396,376,346,317,285,251,217,186,163,152],"calls_a":[128,133,149,121,106,98,79,59,59,50,41,34,24,17,16,21,21,21,21,17,11,17,10,7,18,21,18,24,28,30,27,38,29,39,55,53,73,97,89,128,143,190,188,219,231,203,253,268,227,209,240,271,290,275,279,253,241,285,271,285,329,316,267,277,268,301,324,322,345,326,347,311,322,338,340,343,309,327,324,394,367,429,354,371,385,407,391,345,370,323,297,300,289,262,215,198]};
+var N=96;
+var toast=document.getElementById('toast'),tt;
+function say(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true},2600)}
+
+/* nav highlight */
+var links=[].slice.call(document.querySelectorAll('.nav-links a'));
+if(window.IntersectionObserver){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id)})}
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el)io.observe(el)});
+}
+
+/* CV placeholder */
+[].forEach.call(document.querySelectorAll('[data-cv]'),function(a){
+  a.addEventListener('click',function(e){
+    if(a.getAttribute('href')==='#'){e.preventDefault();say("The CV link hasn't been added yet.")}
+  });
+});
+
+/* copy phone */
+[].forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+  b.addEventListener('click',function(){
+    var v=b.getAttribute('data-copy');
+    function fail(){say('Select the text and copy it.')}
+    try{navigator.clipboard.writeText(v).then(function(){say(b.getAttribute('data-msg')||'Copied')},fail)}catch(e){fail()}
+  });
+});
+
+/* chart explorer */
+function pad(n){return (n<10?'0':'')+n}
+function tm(i){var m=i*15;return pad(Math.floor(m/60))+':'+pad(m%60)}
+var T=[
+{label:'SLA',min:0,max:100,step:20,u:'%',d:1,
+ s:[{k:'sla_a',n:'Actual SLA',r:'a'},{k:'sla_t',n:'Target 80%',r:'b',dash:1}],
+ band:{k:'sla_a',below:80,n:'Below target (19 intervals)'},
+ st:[['82.6%','SLA for the day'],['192s','Average handle time'],['967 h','Workload (3.48M sec)']],
+ note:'19 intervals are below 80%. Lowest: 00:30 (6%), 21:15 (10%), 20:00 (14%), 21:30 (31%), 21:00 (36%).'},
+{label:'Staffing',min:0,max:90,step:30,u:'',d:0,
+ s:[{k:'staff_a',n:'Actual staff',r:'a'},{k:'staff_n',n:'Needed staff',r:'b'}],
+ st:[['38 vs 42','Average actual vs needed staff'],['51 / 42','Intervals short / in surplus'],['117 vs 129','Day total: actual vs needed']],
+ note:'Largest shortages: 20:00 (49 vs 77) and 11:00 (34 vs 60). Largest surplus: 02:15 (33 vs 9).'},
+{label:'Capacity',min:0,max:500,step:100,u:'',d:0,
+ s:[{k:'cap_a',n:'Actual capacity (calls)',r:'a'},{k:'cap_f',n:'Forecast capacity (calls)',r:'b'}],
+ st:[['17,033','Actual capacity vs 18,581 calls offered (92%)'],['20,894','Forecast capacity vs 18,771 forecast calls (111%)']],
+ note:'Actual capacity does not cover the offered volume. Forecast capacity does, because it is planned for the forecast load.'},
+{label:'Occupancy',min:0,max:100,step:20,u:'%',d:1,
+ s:[{k:'occ_a',n:'Actual occupancy',r:'a'},{k:'occ_f',n:'Forecast occupancy',r:'b'}],
+ st:[['70.7%','Actual occupancy for the day'],['89.8%','Forecast occupancy for the day'],['36%','Actual occupancy 00:00-09:00']],
+ note:'Overnight agents are idle (36%). At 20:00-21:15 actual occupancy reaches 100%, which is where the SLA collapses.'},
+{label:'Forecast SLA',min:0,max:100,step:20,u:'%',d:1,
+ s:[{k:'sla_a',n:'Actual SLA',r:'a'},{k:'sla_f',n:'Forecast SLA',r:'b'}],
+ st:[['82.6%','Actual SLA for the day'],['83.4%','Forecast SLA for the day']],
+ note:'Forecast SLA stays between 80% and 93% in all 96 intervals. Actual SLA drops to 6-14% in the worst ones, so the plan did not show the risk.'},
+{label:'AHT',min:0,max:700,step:100,u:'s',d:0,
+ s:[{k:'aht_a',n:'Actual AHT',r:'a'},{k:'aht_f',n:'Forecast AHT',r:'b'}],
+ st:[['172s','Forecast AHT'],['192s','Actual AHT (forecast is 10% low)']],
+ note:'Forecast AHT is about 265-310s from 00:00 to 05:30 against roughly 250s actual, and 153-169s at 09:00-13:00 against 169-245s actual.'},
+{label:'Call volume',min:0,max:500,step:100,u:'',d:0,
+ s:[{k:'calls_a',n:'Actual offered',r:'a'},{k:'calls_f',n:'Forecast calls',r:'b'}],
+ st:[['99%','Calls accuracy, day total'],['80%','Calls accuracy, by interval'],['90%','AHT accuracy, day']],
+ note:'By time of day, calls accuracy is 46% (00:00-09:00), 48% (09:00-12:00), 86% (12:00-19:00) and 92% (19:00-24:00).'},
+{label:'Flow-out',bars:1,min:0,max:10,step:2,u:'',d:0,
+ s:[{k:'flow',n:'Flow-out calls',r:'a'}],
+ st:[['98%','Accessibility (answered / offered)'],['143','Flow-out calls (0.8% of offered)']],
+ note:'Flow-out peaks at 22:00 (9 calls), 17:00 (7) and 14:00 (6). 53 of the 143 are after 19:00.'}
+];
+var tabsEl=document.getElementById('tabs'),host=document.getElementById('chart'),legend=document.getElementById('legend'),side=document.getElementById('side'),note=document.getElementById('note');
+var sel=0,geo=null,lastW=0;
+function fmt(t,v){return (t.d?v.toFixed(t.d):Math.round(v).toLocaleString('en-US'))+t.u}
+
+function draw(){
+  var t=T[sel],w=host.clientWidth;
+  if(!w)return;
+  lastW=w;
+  var h=w<480?220:270,m={l:36,r:8,t:8,b:24},iw=w-m.l-m.r,ih=h-m.t-m.b;
+  function xs(i){return m.l+(t.bars?(i+.5)/N:i/(N-1))*iw}
+  function ys(v){return m.t+ih-(v-t.min)/(t.max-t.min)*ih}
+  var o=['<svg width="'+w+'" height="'+h+'" role="img" aria-label="'+t.label+' by 15-minute interval">'];
+  for(var v=t.min;v<=t.max+1e-9;v+=t.step){
+    o.push('<line class="gl" x1="'+m.l+'" x2="'+(w-m.r)+'" y1="'+ys(v)+'" y2="'+ys(v)+'"/><text class="ax" x="'+(m.l-6)+'" y="'+(ys(v)+4)+'" text-anchor="end">'+v+'</text>');
+  }
+  for(var i=0;i<N;i+=(w<480?24:12)){o.push('<text class="ax" x="'+xs(i)+'" y="'+(h-6)+'" text-anchor="middle">'+tm(i)+'</text>')}
+  if(t.band){
+    var arr=D[t.band.k],run=-1,half=iw/(N-1)/2;
+    for(i=0;i<=N;i++){
+      var low=i<N&&arr[i]<t.band.below;
+      if(low&&run<0)run=i;
+      if(!low&&run>=0){o.push('<rect class="band" x="'+(xs(run)-half)+'" y="'+m.t+'" width="'+(xs(i-1)-xs(run)+2*half)+'" height="'+ih+'"/>');run=-1}
+    }
+  }
+  t.s.forEach(function(s){
+    var a=D[s.k];
+    if(t.bars){
+      var bw=Math.max(1.5,iw/N*.7);
+      a.forEach(function(val,j){if(val>0)o.push('<rect class="bar" x="'+(xs(j)-bw/2)+'" y="'+ys(val)+'" width="'+bw+'" height="'+(ys(0)-ys(val))+'" rx="1"/>')});
+    }else{
+      var d='';
+      a.forEach(function(val,j){d+=(j?'L':'M')+xs(j).toFixed(1)+' '+ys(val).toFixed(1)});
+      o.push('<path class="ln '+s.r+(s.dash?' dash':'')+'" d="'+d+'"/>');
+    }
+  });
+  o.push('<line class="cur" y1="'+m.t+'" y2="'+(m.t+ih)+'" visibility="hidden"/>');
+  if(!t.bars){t.s.forEach(function(s){o.push('<circle class="dot '+s.r+'" r="4" visibility="hidden"/>')})}
+  o.push('</svg><div class="tip" hidden></div>');
+  host.innerHTML=o.join('');
+  geo={m:m,iw:iw,w:w,xs:xs,ys:ys};
+}
+function hide(){
+  var svg=host.firstChild;if(!svg||!svg.querySelector)return;
+  var c=svg.querySelector('.cur');if(c)c.setAttribute('visibility','hidden');
+  [].forEach.call(svg.querySelectorAll('.dot'),function(d){d.setAttribute('visibility','hidden')});
+  var tip=host.querySelector('.tip');if(tip)tip.hidden=true;
+}
+function move(e){
+  if(!geo)return;
+  var t=T[sel],r=host.getBoundingClientRect(),f=(e.clientX-r.left-geo.m.l)/geo.iw;
+  var i=t.bars?Math.floor(f*N):Math.round(f*(N-1));
+  if(!(i>=0&&i<N)){hide();return}
+  var X=geo.xs(i),svg=host.firstChild,c=svg.querySelector('.cur');
+  c.setAttribute('x1',X);c.setAttribute('x2',X);c.setAttribute('visibility','visible');
+  var dots=svg.querySelectorAll('.dot'),rows='';
+  t.s.forEach(function(s,j){
+    var val=D[s.k][i];
+    if(dots[j]){dots[j].setAttribute('cx',X);dots[j].setAttribute('cy',geo.ys(val));dots[j].setAttribute('visibility','visible')}
+    rows+='<div><i class="sw '+s.r+'"></i>'+s.n+': <b>'+fmt(t,val)+'</b></div>';
+  });
+  var tip=host.querySelector('.tip');
+  tip.innerHTML='<strong>'+tm(i)+' - '+tm(i+1)+'</strong>'+rows;
+  tip.hidden=false;
+  var tw=tip.offsetWidth,left=X+14;
+  if(left+tw>geo.w)left=X-14-tw;
+  tip.style.left=Math.max(0,left)+'px';
+}
+host.addEventListener('pointermove',move);
+host.addEventListener('pointerdown',move);
+host.addEventListener('pointerleave',hide);
+
+function select(k){
+  sel=k;var t=T[k];
+  [].forEach.call(tabsEl.children,function(b,j){b.setAttribute('aria-selected',j===k?'true':'false');b.tabIndex=j===k?0:-1});
+  legend.innerHTML=t.s.map(function(s){return '<span><i class="sw '+s.r+'"></i>'+s.n+'</span>'}).join('')+(t.band?'<span><i class="sw band"></i>'+t.band.n+'</span>':'');
+  side.innerHTML=t.st.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  note.textContent=t.note;
+  draw();
+}
+T.forEach(function(t,k){
+  var b=document.createElement('button');
+  b.type='button';b.className='tab';b.id='tab-'+k;b.setAttribute('role','tab');b.textContent=t.label;
+  b.addEventListener('click',function(){select(k)});
+  b.addEventListener('keydown',function(e){
+    var n=e.key==='ArrowRight'?k+1:e.key==='ArrowLeft'?k-1:-1;
+    if(n>=0&&n<T.length){e.preventDefault();select(n);tabsEl.children[n].focus()}
+  });
+  tabsEl.appendChild(b);
+});
+select(0);
+if(window.ResizeObserver){new ResizeObserver(function(){if(host.clientWidth!==lastW)draw()}).observe(host)}
+else{window.addEventListener('resize',draw)}
+})();
+</script>
+
+</body>
+</html>
