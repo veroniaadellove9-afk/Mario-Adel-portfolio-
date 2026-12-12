@@ -35,7 +35,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tool,.dot-live{animation:none!important}}
 body{
   font-family:var(--font-body);
   color:var(--text);
@@ -726,7 +726,7 @@ function runCount(el){
   }
   requestAnimationFrame(frame);
 }
-var cio=(!reduce&&window.IntersectionObserver)?new IntersectionObserver(function(es){
+var cio=window.IntersectionObserver?new IntersectionObserver(function(es){
   es.forEach(function(e){
     if(!e.isIntersecting)return;
     cio.unobserve(e.target);
