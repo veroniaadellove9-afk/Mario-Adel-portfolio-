@@ -716,8 +716,9 @@ function runCount(el){
   NUM.lastIndex=0;
   while((m=NUM.exec(orig))){var raw=m[0];parts.push({pre:orig.slice(last,m.index),to:parseFloat(raw.replace(/,/g,'')),dec:(raw.split('.')[1]||'').length,comma:raw.indexOf(',')>-1});last=m.index+raw.length}
   if(!parts.length)return;
-  var tail=orig.slice(last),t0=null,dur=1300;
+  var tail=orig.slice(last),t0=null,dur=900,key=(el._k=(el._k||0)+1);
   function frame(ts){
+    if(el._k!==key)return;
     if(t0===null)t0=ts;
     var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3),out='';
     parts.forEach(function(p){out+=p.pre+fmtN(p.to*e,p.dec,p.comma)});
@@ -728,11 +729,13 @@ function runCount(el){
 }
 var cio=window.IntersectionObserver?new IntersectionObserver(function(es){
   es.forEach(function(e){
-    if(!e.isIntersecting)return;
-    cio.unobserve(e.target);
-    if(e.target.classList.contains('fill')){e.target.style.width=e.target.getAttribute('data-w')}else{runCount(e.target)}
+    var el=e.target,fill=el.classList.contains('fill');
+    if(e.isIntersecting){
+      if(fill){el.style.width=el.getAttribute('data-w')}else{runCount(el)}
+    }else if(fill){el.style.width='0'}
+    else{el._k=(el._k||0)+1;el.textContent=zeroed(el.getAttribute('data-final'))}
   });
-},{threshold:.35}):null;
+},{threshold:.3}):null;
 function watch(el){
   if(!cio)return;
   if(el.classList.contains('fill')){el.setAttribute('data-w',el.style.width);el.style.width='0'}
